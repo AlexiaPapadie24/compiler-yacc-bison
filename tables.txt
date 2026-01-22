@@ -1,0 +1,44 @@
+Scope: Global (Global)
+Parent Scope: NULL
+Symbols:
+    Name: Calculator | Kind: CLASS | Type: class | Line: 8
+    Name: demo | Kind: FUNCTION | Type: function | Line: 28
+
+Scope: Class Calculator (Class)
+Parent Scope: Global
+Symbols:
+    Name: factor | Kind: VARIABLE | Type: int | Line: 9
+    Name: getCircleArea | Kind: FUNCTION | Type: function | Line: 23 | Params: (float)
+    Name: init | Kind: FUNCTION | Type: function | Line: 12
+    Name: multiply | Kind: FUNCTION | Type: function | Line: 19 | Params: (int)
+    Name: pi | Kind: VARIABLE | Type: float | Line: 10
+
+Scope: Method init (Function)
+Parent Scope: Class Calculator
+Symbols:
+
+Scope: Method multiply (Function)
+Parent Scope: Class Calculator
+Symbols:
+    Name: val | Kind: VARIABLE | Type: int | Line: 19
+
+Scope: Method getCircleArea (Function)
+Parent Scope: Class Calculator
+Symbols:
+    Name: radius | Kind: VARIABLE | Type: float | Line: 23
+
+Scope: Function demo (Function)
+Parent Scope: Global
+Symbols:
+    Name: active | Kind: VARIABLE | Type: bool | Line: 34
+    Name: c | Kind: VARIABLE | Type: Calculator | Line: 30
+    Name: f | Kind: VARIABLE | Type: float | Line: 33
+    Name: i | Kind: VARIABLE | Type: int | Line: 36
+    Name: text | Kind: VARIABLE | Type: string | Line: 35
+    Name: x | Kind: VARIABLE | Type: int | Line: 31
+    Name: y | Kind: VARIABLE | Type: int | Line: 32
+
+Scope: MAIN (Function)
+Parent Scope: Global
+Symbols:
+

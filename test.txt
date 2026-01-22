@@ -1,0 +1,89 @@
+/* TEST COMPLET PENTRU TOATE CELE 4 SECTIUNI 
+   1. Sintaxa & Tipuri
+   2. Tabele de Simboluri
+   3. Semantica (Verificari tipuri)
+   4. AST & Executie (Calcul efectiv)
+*/
+
+class Calculator {
+    int factor;
+    float pi;
+
+    int init() {
+        factor = 2;
+        pi = 3.14;
+        return 1;
+    }
+
+    /* Metoda cu parametri pentru a testa Scope-ul si Semantica */
+    int multiply(int val) {
+        return val * factor;
+    }
+    
+    float getCircleArea(float radius) {
+        return pi * radius * radius;
+    }
+}
+
+int demo() {
+    /* SECTIUNEA I & III: Declaratii variabile DOAR la inceput */
+    Calculator c;
+    int x;
+    int y;
+    float f;
+    bool active;
+    string text;
+    int i;
+
+    /* SECTIUNEA IV: Initializari (AST - Assignment) */
+    text = "--- START DEMO ---";
+    Print(text);
+
+    c = new Calculator();
+    c.init();
+
+    x = 10;
+    y = 5;
+    active = true;
+
+    /* SECTIUNEA IV: Expresii Aritmetice (AST - Binary Ops) */
+    Print("Test Aritmetic (10 + 5 * 2):");
+    Print(x + y * 2); /* Ar trebui sa afiseze 20 (prioritatea operatiilor) */
+
+    Print("Test Float (2.5 + 1.5):");
+    f = 2.5 + 1.5;
+    Print(f); /* Ar trebui sa afiseze 4.0 */
+
+    /* SECTIUNEA IV: Expresii Logice si Relationale (AST) */
+    if (x > y && active) {
+        Print("Logica Functioneaza: 10 > 5 AND true");
+    } else {
+        Print("Eroare la logica");
+    }
+
+    /* SECTIUNEA IV: While Loop (AST) */
+    Print("Test Loop (0 la 2):");
+    i = 0;
+    while (i < 3) {
+        Print(i);
+        i = i + 1;
+    }
+
+    /* SECTIUNEA II & III & IV: Apeluri Metode Clasa */
+    Print("Test Metoda Clasa (Factor 2 * 10):");
+    Print(c.multiply(x)); /* 2 * 10 = 20 */
+
+    Print("Test Cerc (R=2.0):");
+    Print(c.getCircleArea(2.0)); /* 3.14 * 2.0 * 2.0 = 12.56 */
+
+    text = "--- END DEMO ---";
+    Print(text);
+
+    return 0;
+}
+
+/* SECTIUNEA I: Main Block fara variabile locale */
+main {
+    /* Executa tot testul */
+    Print(demo());
+}
